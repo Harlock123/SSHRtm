@@ -6,6 +6,17 @@ Windows terminal. No agent required on the target — the app polls `/proc`,
 
 ---
 
+## Install
+
+SSHRtm runs on Windows only. Download `SSHRtm-win-x64.zip` (or `-win-arm64` / `-win-x86`) from the
+[latest release](https://github.com/Harlock123/SSHRtm/releases/latest), unzip it anywhere and run `SSHRtm.exe`
+from a terminal. It is one self-contained file: no .NET install is needed. If SmartScreen warns about an
+unrecognised app, choose **More info › Run anyway**.
+
+`SSHRtm.exe --version` prints the version and exits.
+
+---
+
 ## Configuration files
 
 The app uses **two files**, always co-located in the same directory:

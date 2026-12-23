@@ -2,6 +2,13 @@ using Spectre.Console;
 using SSHRtm;
 using SSHRtm.UI;
 
+if (args is ["--version" or "-v"])
+{
+    var v = typeof(AppConfig).Assembly.GetName().Version;
+    Console.WriteLine($"SSHRtm {(v is null ? "?" : $"{v.Major}.{v.Minor}.{v.Build}")}");
+    return 0;
+}
+
 if (args.Contains("--help") || args.Contains("-h"))
 {
     PrintHelp();
@@ -209,6 +216,7 @@ static void PrintHelp()
     AnsiConsole.MarkupLine("[bold]Logging:[/]");
     AnsiConsole.MarkupLine("  --log <a,b,...|all>     start a combined CSV log of these servers at launch");
     AnsiConsole.MarkupLine("");
+    AnsiConsole.MarkupLine("  --version / -v          print the version and exit");
     AnsiConsole.MarkupLine("  --help / -h             show this");
     AnsiConsole.MarkupLine("");
     AnsiConsole.MarkupLine("[grey58]Note: passwords on the command line are visible via Get-Process and shell history.[/]");

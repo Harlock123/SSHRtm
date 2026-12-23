@@ -8,10 +8,16 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>SSHRtm</AssemblyName>
     <RootNamespace>SSHRtm</RootNamespace>
+    <!-- The release version: the only place it is set. -->
+    <Version>0.2.0</Version>
+    <!-- The icon Explorer and the taskbar show; rendered from Assets/AppIcon.svg by Assets/make-icons.sh. -->
+    <ApplicationIcon>Assets\AppIcon.ico</ApplicationIcon>
     <PublishSingleFile>true</PublishSingleFile>
     <SelfContained>true</SelfContained>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <!-- One self-extracting file: content files go inside it too (the SDK warns about this; keep it). -->
+    <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
     <DebugType>embedded</DebugType>
     <InvariantGlobalization>true</InvariantGlobalization>
   </PropertyGroup>

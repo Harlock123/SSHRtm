@@ -31,9 +31,9 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: '10.0.401'
       - name: Build
-        run: dotnet build SSHRtm.sln -c Release -p:EnableWindowsTargeting=true
+        run: dotnet build SSHRtm.sln -c Release -p:EnableWindowsTargeting=true -warnaserror
       - name: Test
         # The tests compile the logging, metrics and UI code for plain net10.0, so they run on Linux.
         run: dotnet test tests/SSHRtm.Tests -c Release
@@ -52,7 +52,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '10.0.x'
+          dotnet-version: '10.0.401'
       - name: Publish ${{ matrix.rid }}
         # IncludeAllContentForSelfExtract bundles any content files too; AppContext.BaseDirectory then
         # points at the extraction folder, so they are found wherever the program is started from.

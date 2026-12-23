@@ -16,6 +16,7 @@ only.
 dotnet build SSHRtm.sln                           # .NET 10 SDK, on Windows
 dotnet publish SSHRtm.csproj -c Release           # self-contained single-file win-x64 (set in the .csproj)
 SSHRtm.exe --help
+SSHRtm.exe --version                              # prints "SSHRtm <version>" and exits
 SSHRtm.exe --config D:\path\to\servers.json       # choose the config; creds.dat lives beside it
 SSHRtm.exe --set-passwords                        # re-prompt and re-store every password, then exit
 SSHRtm.exe --host db01 --user monitor [--port 22 --name x --poll-ms 1000 --render-ms 500]   # ad hoc, no files
@@ -61,6 +62,13 @@ dotnet test tests/SSHRtm.Tests                    # runs anywhere, Linux include
   single-server layout (timestamp last, `YYYYMMDD-HHMMSS`) is what older Visualizer builds expect: keep it.
 - **Testable code stays free of Windows APIs.** The tests compile `Logging/`, `Metrics/` and `UI/` for plain
   `net10.0`; keep DPAPI and SSH out of those folders. Tests write only to temporary folders (`App.LogFolder`).
+- **The icon.** `Assets/AppIcon.svg` (and `AppIcon-small.svg`, drawn on a pixel grid for 16–24 px) are the
+  source; `Assets/make-icons.sh` renders `AppIcon.ico` (embedded in `SSHRtm.exe` through `ApplicationIcon`),
+  `AppIcon.png` and `AppIcon.icns`. Change the SVGs, rerun the script and commit what it writes; never edit the
+  rendered files by hand.
+- **One self-extracting file.** Each download is a single `SSHRtm.exe` (`PublishSingleFile`, self-contained,
+  `IncludeNativeLibrariesForSelfExtract` and `IncludeAllContentForSelfExtract`). Keep it that way.
+- **The version** is set only in `SSHRtm.csproj` (`<Version>`); `--version` / `-v` prints it.
 - **Line endings.** `.gitattributes` sets `* text=auto`.
 - The tracked `.claude/settings.local.json` is local tool configuration, not part of the program.
 
